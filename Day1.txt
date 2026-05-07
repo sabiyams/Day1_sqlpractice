@@ -7,7 +7,6 @@ CREATE TABLE employees (
     dept_id INT,
     salary INT
 );
-
 INSERT INTO employees (emp_id, name, dept_id, salary) VALUES
 (1, 'Arjun', 10, 60000),
 (2, 'Priya', 20, 75000),
@@ -22,15 +21,15 @@ CREATE TABLE departments (
     dept_name VARCHAR(50),
     location VARCHAR(50)
 );
-
 INSERT INTO departments (dept_id, dept_name, location) VALUES
 (10, 'Engineering', 'Hyderabad'),
 (20, 'HR', 'Chennai'),
 (30, 'Finance', 'Mumbai'),
 (40, 'Marketing', 'Delhi');
 
+
 TASK1::
-Write a query to display each employee's name and their department name. Only show                       employees who have a department assigned.
+Write a query to display each employee's name and their department name. Only show employees who have a department assigned.
 ANS::
       SELECT e.name,d.dept_name
       FROM employees AS e
@@ -64,7 +63,8 @@ OUTPUT::
          |Sneha|Finance      |
          |Kiran|             |
           --------------------
-___________________________________________________________________________________________TASK3::
+____________________________________________________________________________________________________________________________________________
+TASK3::
 Write a query to show all departments, even those with no employees. Display emp name as NULL if no employee exists for that department.
 
 ANS::
@@ -82,7 +82,8 @@ OUTPUT::
         | Finance     |	Sneha  |
         | Marketing   |	       |
         ------------------------
-___________________________________________________________________________________________TASK4::
+___________________________________________________________________________________________________________________________________________
+TASK4::
 Write a query to find all employees in the Engineering department with salary greater than 55000.
 
 ANS::
