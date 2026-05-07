@@ -1,0 +1,93 @@
+QUESTION1: 
+TABLE-1:employees
+----------------------
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    dept_id INT,
+    salary INT
+);
+
+INSERT INTO employees (emp_id, name, dept_id, salary) VALUES
+(1, 'Arjun', 10, 60000),
+(2, 'Priya', 20, 75000),
+(3, 'Rahul', 10, 50000),
+(4, 'Sneha', 30, 90000),
+(5, 'Kiran', NULL, 45000);
+
+TABLE-2:departments
+--------------------------
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    location VARCHAR(50)
+);
+
+INSERT INTO departments (dept_id, dept_name, location) VALUES
+(10, 'Engineering', 'Hyderabad'),
+(20, 'HR', 'Chennai'),
+(30, 'Finance', 'Mumbai'),
+(40, 'Marketing', 'Delhi');
+
+TASK1::
+Write a query to display each employee's name and their department name. Only show                       employees who have a department assigned.
+ANS::
+      SELECT e.name,d.dept_name
+      FROM employees AS e
+      INNER JOIN departments AS d
+      ON e.dept_id=d.dept_id;
+OUTPUT::
+         --------------------
+         |name | dept_name   |
+         -------------------
+         |Arjun|Engineering  |
+         |Priya|HR           |
+         |Rahul|Engineering  |
+         |Sneha|Finance      |
+          --------------------
+___________________________________________________________________________________________
+TASK2::
+Write a query to list ALL employees along with their department name. If an employee has no department, show NULL for dept_name.
+
+ANS::
+     SELECT e.name,d.dept_name
+     FROM employees AS e
+     LEFT JOIN departments AS d
+     ON e.dept_id=d.dept_id;
+OUTPUT::
+         --------------------
+         |name | dept_name   |
+         -------------------
+         |Arjun|Engineering  |
+         |Priya|HR           |
+         |Rahul|Engineering  |
+         |Sneha|Finance      |
+         |Kiran|             |
+          --------------------
+___________________________________________________________________________________________TASK3::
+Write a query to show all departments, even those with no employees. Display emp name as NULL if no employee exists for that department.
+
+ANS::
+     SELECT d.dept_name,e.name
+     FROM departments AS d
+     LEFT JOIN employees AS e
+     ON d.dept_id=e.dept_id;
+OUTPUT::
+         -----------------------
+        | dept_name   |	name   |
+         -----------------------
+        | Engineering |	Arjun  |
+        |Engineering  |	Rahul  |
+        |      HR     |	Priya  |
+        | Finance     |	Sneha  |
+        | Marketing   |	       |
+        ------------------------
+___________________________________________________________________________________________TASK4::
+Write a query to find all employees in the Engineering department with salary greater than 55000.
+
+ANS::
+     SELECT e.name,e.salary,d.dept_name
+     FROM employees AS e
+     INNER JOIN departments AS d
+     ON e.dept_id=d.dept_id
+     WHERE d.dept_name='Enginnering' AND e.salary>55000; 
